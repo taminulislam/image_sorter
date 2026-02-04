@@ -18,7 +18,7 @@ A lightweight desktop app to quickly sort through images in a folder. View each 
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/image-sorter.git
+git clone https://github.com/taminulislam/image-sorter.git
 cd image-sorter
 pip install -r requirements.txt
 ```
