@@ -5,8 +5,9 @@ Usage:
     python image_sorter.py
 
 Controls:
-    Left Click  - Keep the current image and move to the next
-    Right Click - Delete the current image from disk and move to the next
+    'A' or Left Click  - Keep the current image and move to the next
+    'L' or Right Click - Delete the current image from disk and move to the next
+    Escape             - Return to home page
 """
 
 import os
@@ -50,7 +51,7 @@ class ImageSorter:
 
         self.subtitle_label = tk.Label(
             self.home_frame,
-            text="Left Click = Keep  |  Right Click = Delete",
+            text="'A' or Left Click = Keep  |  'L' or Right Click = Delete",
             font=('Arial', 14),
             fg='#888888',
             bg='#1a1a1a'
@@ -90,7 +91,7 @@ class ImageSorter:
         # Instructions label
         self.instructions = tk.Label(
             self.sorting_frame,
-            text="Left Click = Keep  |  Right Click = Delete  |  Escape = Back to Home",
+            text="'A' or Left Click = Keep  |  'L' or Right Click = Delete  |  Escape = Back to Home",
             font=('Arial', 11),
             fg='#888888',
             bg='#1a1a1a'
@@ -123,6 +124,12 @@ class ImageSorter:
 
         # Bind escape key to go back to home
         self.root.bind('<Escape>', lambda e: self.show_home())
+        
+        # Bind keyboard shortcuts for keep and delete
+        self.root.bind('a', self.keep_image)
+        self.root.bind('A', self.keep_image)
+        self.root.bind('l', self.delete_image)
+        self.root.bind('L', self.delete_image)
 
         # Show home page initially
         self.show_home()
